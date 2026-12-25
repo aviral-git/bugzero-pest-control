@@ -68,3 +68,13 @@ Without these the enquiry form refuses visitors or counts them all as one.
 - **AI helper (off):** set `BUGZERO_AI_KEY` on the server, change `ai: false` to `ai: true` in `site.js` and build again.
   Set a monthly spending limit first. What it may say comes from `backend/src/main/resources/chat-facts.txt`.
 - **New page:** add a file in `frontend/src/pages`, list it in `pages/index.js`, and add it to `public/sitemap.xml`.
+
+## Deploy on Render
+
+`render.yaml` and `Dockerfile` do the work. In Render choose **New > Blueprint**, pick this repository and the
+`master` branch, and fill in the three mail settings it asks for. Every push to `master` then deploys by itself.
+
+- **Mail:** the free plan blocks the usual mail ports, so use a mail service that accepts port 2525 (check with the
+  service), and verify pestcontrolgoa.in there. Until mail works, "Send enquiry" shows visitors an error.
+- **Free plan:** the site sleeps after 15 minutes without visitors, and the next visitor waits while it starts.
+- **Domain:** add pestcontrolgoa.in under Settings > Custom Domains, and make the DNS changes Render shows.

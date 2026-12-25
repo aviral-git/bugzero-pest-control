@@ -1,0 +1,28 @@
+# Render Blueprint. In Render: New > Blueprint, then choose this repository. See "Deploy on Render" in README.md
+services:
+  - type: web
+    name: bugzero-site
+    runtime: docker
+    plan: free # sleeps after 15 minutes without visitors; choose a paid plan for the real website
+    region: singapore # the nearest to Goa
+    branch: master
+    numInstances: 1 # the sending limits and spam tickets live in memory, so keep it at one
+    healthCheckPath: /robots.txt
+    envVars:
+      - key: HTTPS_ONLY
+        value: "true"
+      # Render stands behind Cloudflare, which gives the visitor's address in this header
+      - key: SERVER_TOMCAT_REMOTEIP_REMOTE_IP_HEADER
+        value: CF-Connecting-IP
+      - key: MAIL_FROM
+        value: info@pestcontrolgoa.in
+      # the free plan blocks mail ports 25, 465 and 587; on a paid plan 587 works too
+      - key: SMTP_PORT
+        value: "2525"
+      # Render asks for these when you create the service. Never write them here.
+      - key: SMTP_HOST
+        sync: false
+      - key: SMTP_USERNAME
+        sync: false
+      - key: SMTP_PASSWORD
+        sync: false
