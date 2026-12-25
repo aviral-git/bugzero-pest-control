@@ -10,10 +10,13 @@ RUN npm run build
 FROM maven:3.9-eclipse-temurin-21 AS backend
 WORKDIR /app/backend
 COPY backend/pom.xml ./
+COPY backend/.mvn/docker-settings.xml ./
 COPY backend/src ./src
 COPY --from=frontend /app/frontend/dist /app/frontend/dist
 COPY --from=frontend /app/frontend/src/config /app/frontend/src/config
-RUN mvn -B -q package -DskipTests -Dskip.installnodenpm -Dskip.npm
+# Google's copy of Maven Central first, then Maven Central itself
+RUN build="mvn -B -q package -DskipTests -Dskip.installnodenpm -Dskip.npm"; \
+    $build -s docker-settings.xml || (sleep 20 && $build)
 
 # 3. Only what is needed to run it
 FROM eclipse-temurin:21-jre
