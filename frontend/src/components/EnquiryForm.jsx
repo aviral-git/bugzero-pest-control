@@ -393,7 +393,7 @@ export default function EnquiryForm({ kind, defaultRole }) {
     setSending("sending");
     try {
       await sendEnquiry({ kind, box, subject, message, phone, email, website: values.website, offers });
-      setStatus({ good: true, text: `Enquiry sent. We will reply on ${phone}.` });
+      setStatus({ good: true, text: `Enquiry sent. We will reply on ${"*".repeat(6)}${phone.slice(-4)}.` });
       setSending("sent");
       setAgreed(false);
       setOffers(false);
