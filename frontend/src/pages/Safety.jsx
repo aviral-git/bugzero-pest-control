@@ -135,13 +135,6 @@ export default function Safety() {
             </li>
             <li>Do not make them vomit.</li>
             <li>
-              {"For trouble breathing, fits or fainting, call "}
-              <a href="tel:112">
-                <b>112</b>
-              </a>
-              {" at once."}
-            </li>
-            <li>
               {"For advice, call the National Poisons Information Centre at AIIMS, New Delhi: "}
               <a href="tel:1800116117">
                 <b>1800 116 117</b>
