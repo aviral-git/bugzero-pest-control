@@ -37,7 +37,7 @@ Use the Google account where you want to read the enquiries.
 1. Create a new Google Sheet, then open **Extensions > Apps Script**.
 2. Delete what is there, paste in all of `google/enquiries.gs`, and save.
 3. Choose **setup** at the top and press **Run**. Allow the permissions. Google warns that the app is not verified,
-   because it is your own script: press **Advanced**, then **Go to**. A test email arrives.
+   because it is your own script: press **Advanced**, then **Go to**. A sample email arrives.
 4. Press **Deploy > New deployment > Web app**. Execute as: **Me**. Who has access: **Anyone**. Press **Deploy**.
 5. Copy the web app address, which ends in `/exec`, into `FORM_URL` in `frontend/src/config/site.js`.
 

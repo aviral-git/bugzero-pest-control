@@ -18,7 +18,7 @@ export const SITE = {
 
 /* The web address of the Google script that receives the forms, see README. It is made to be public.
    While it is empty the forms cannot send, and ask the visitor to press Email instead. */
-export const FORM_URL = "https://script.google.com/macros/s/AKfycby6QrVVDgMNFhixNRfnYv5Fiiobx6gmsnfcCgWXW8ZMQu65lkih3L-Zjjx_8HNsgSUz/exec";
+export const FORM_URL = "https://script.google.com/macros/s/AKfycbxf4Jy4giGLiAHbC10I1q1UZhLwAO13OPZ9K-K0IBKO-i9Ig_aMMPxxhMxumcZBxr0I/exec";
 
 export const ORIGIN = "https://pestcontrolgoa.in";
 
