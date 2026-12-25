@@ -1,0 +1,8 @@
+node_modules/
+frontend/dist/
+frontend/.ssr/
+backend/target/
+.idea/
+.vscode/
+*.iml
+.env
