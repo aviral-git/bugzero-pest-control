@@ -1,6 +1,5 @@
 import { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router";
-import { SITE, whatsappLink } from "../config/site.js";
 import { pestNames, useChoices } from "../lib/picksStore.js";
 
 const WhatsAppIcon = () => (
@@ -32,12 +31,6 @@ export default function FloatingBars() {
     e.preventDefault();
     document.querySelector(".bk .msg").scrollIntoView({ behavior: "smooth", block: "start" });
   };
-  const whatsapp = (
-    <>
-      <WhatsAppIcon />
-      WhatsApp
-    </>
-  );
 
   return (
     <>
@@ -53,15 +46,11 @@ export default function FloatingBars() {
         </Link>
       </div>
       <div id="quick" className={up ? "up" : undefined} role="region" aria-label="Book or contact BugZero">
-        {SITE.whatsapp ? (
-          <a className="qw" href={whatsappLink("Hi BugZero, I need help with a pest.")}>
-            {whatsapp}
-          </a>
-        ) : (
-          <Link className="qw" to="/contact.html#write">
-            {whatsapp}
-          </Link>
-        )}
+        {/* switched off on purpose: no address, so a click or the keyboard does nothing */}
+        <a className="qw" role="link" aria-disabled="true" style={{ pointerEvents: "none" }}>
+          <WhatsAppIcon />
+          WhatsApp
+        </a>
         <Link className="qe" to="/contact.html#write">
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <path
