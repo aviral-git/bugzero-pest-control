@@ -29,6 +29,7 @@ function update(next) {
 
 export const getChoices = () => state;
 export const setPlace = (place) => update({ place });
+export const clearChoices = () => update(EMPTY);
 export const addPick = (id) => {
   if (!state.picks.includes(id)) update({ picks: [...state.picks, id] });
 };

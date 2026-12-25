@@ -14,7 +14,7 @@ import {
   tenDigits,
 } from "../lib/enquiry.js";
 import { takeEarlyInput } from "../lib/earlyInput.js";
-import { addPick, getChoices, setPlace, togglePick, useChoices } from "../lib/picksStore.js";
+import { addPick, clearChoices, getChoices, setPlace, togglePick, useChoices } from "../lib/picksStore.js";
 import { locate } from "../lib/towns.js";
 import PestIcon from "./PestIcon.jsx";
 
@@ -140,6 +140,10 @@ function BookingFields({ form, clues, setClues }) {
       form.set("more", (now) => now || "I would like a quote for a yearly plan (AMC).");
     }
   }, [search]);
+
+  useEffect(() => {
+    if (form.sent) setTownNote("");
+  }, [form.sent]);
 
   const findTown = async () => {
     setLocating(true);
@@ -317,13 +321,14 @@ const CareerFields = ({ form, defaultRole }) => (
 /* The booking, contact and job forms. All three write one message and send it the same way. */
 export default function EnquiryForm({ kind, defaultRole }) {
   const { picks } = useChoices();
-  const [values, setValues] = useState(() => ({
+  const empty = () => ({
     ...START[kind],
     ...(defaultRole && { role: defaultRole }),
     phone: "",
     email: "",
     website: "", // hidden from people: only robots fill it in
-  }));
+  });
+  const [values, setValues] = useState(empty);
   const [clues, setClues] = useState([]);
   const [agreed, setAgreed] = useState(false); // never ticked for the visitor
   const [offers, setOffers] = useState(false);
@@ -336,7 +341,7 @@ export default function EnquiryForm({ kind, defaultRole }) {
     setValues((v) => ({ ...v, [name]: typeof value === "function" ? value(v[name]) : value }));
     setInvalid((now) => (now === name ? "" : now));
   };
-  const form = { values, set, invalid, inputs };
+  const form = { values, set, invalid, inputs, sent: sending === "sent" };
 
   useEffect(() => {
     const early = takeEarlyInput();
@@ -395,8 +400,13 @@ export default function EnquiryForm({ kind, defaultRole }) {
       await sendEnquiry({ kind, box, subject, message, phone, email, website: values.website, offers });
       setStatus({ good: true, text: `Enquiry sent. We will reply on ${"*".repeat(6)}${phone.slice(-4)}.` });
       setSending("sent");
+      /* start again with an empty form */
+      setValues(empty());
+      setClues([]);
+      setInvalid("");
       setAgreed(false);
       setOffers(false);
+      if (kind === "book") clearChoices();
     } catch (e) {
       fail(sendError(e.message));
       setSending("idle");
