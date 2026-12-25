@@ -34,9 +34,9 @@ export default function Privacy() {
           <section id="site">
             <h2>This website</h2>
             <p>
-              When you press Send enquiry, your message goes through this website’s mail server to our inbox.
-              The website does not keep a copy. To stop spam, it keeps a coded form of your internet address.
-              It is not used after 10 minutes, and it is deleted when a later enquiry arrives.
+              When you press Send enquiry, Google services email your message to us and save it in a private
+              Google Sheet. We keep it as described under <Link to="#keep">How long we keep it</Link>. Google
+              may store it outside India, and may keep technical logs such as your internet address.
             </p>
             <p>
               If you tap Locate me on the booking form, your browser asks for your permission. The page then
@@ -97,12 +97,6 @@ export default function Privacy() {
               Ask BugZero is an automated assistant. It answers in your browser from a list of answers on this
               website. What you type is not sent to us. It stays in that browser tab and clears when you close
               the tab.
-            </p>
-            <p>
-              If we switch on the optional AI helper, the chat asks you first. Only if you say yes, your
-              question and the last few messages go through our server to Anthropic, the company that provides
-              the AI, to write a reply. We remove phone numbers and email addresses first, and we do not keep
-              the chat. Please do not type names or health details there.
             </p>
           </section>
           <section id="consent">
@@ -190,8 +184,8 @@ export default function Privacy() {
             <ul>
               <li>Our technicians and office team who handle your job.</li>
               <li>
-                Service providers we use for messages, payments, accounts and hosting. WhatsApp has its own
-                privacy policy.
+                Service providers we use for website forms, messages, payments, accounts and hosting. Google
+                handles our website forms. WhatsApp has its own privacy policy.
               </li>
               <li>Government bodies, when the law requires it.</li>
             </ul>

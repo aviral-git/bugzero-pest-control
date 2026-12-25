@@ -11,10 +11,10 @@ import {
   ROUTE,
   sendEnquiry,
   sendError,
+  tenDigits,
 } from "../lib/enquiry.js";
 import { takeEarlyInput } from "../lib/earlyInput.js";
 import { addPick, getChoices, setPlace, togglePick, useChoices } from "../lib/picksStore.js";
-import { prepareTicket } from "../lib/spamCheck.js";
 import { locate } from "../lib/towns.js";
 import PestIcon from "./PestIcon.jsx";
 
@@ -340,6 +340,7 @@ export default function EnquiryForm({ kind, defaultRole }) {
 
   useEffect(() => {
     const early = takeEarlyInput();
+    if (early.fields.phone) early.fields.phone = tenDigits(early.fields.phone);
     setValues((v) => ({ ...v, ...early.fields }));
     early.pests.forEach(addPick);
   }, []);
@@ -383,7 +384,7 @@ export default function EnquiryForm({ kind, defaultRole }) {
   async function send() {
     if (sending !== "idle") return;
     if (phone.replace(/\D/g, "").length < 10)
-      return fail("Add a phone number with at least 10 digits, so that we can reply.", "phone");
+      return fail("Add a phone number with 10 digits, so that we can reply.", "phone");
     if (email && !inputs.current.email.checkValidity())
       return fail("Check the email address, or leave it empty.", "email");
     if (kind === "contact" && !values.more.trim()) return fail("Write a short message first.", "more");
@@ -422,7 +423,6 @@ export default function EnquiryForm({ kind, defaultRole }) {
       <div>
         <form
           noValidate
-          onInput={() => prepareTicket().catch(() => {})}
           onSubmit={(e) => {
             e.preventDefault();
             send();
@@ -436,7 +436,8 @@ export default function EnquiryForm({ kind, defaultRole }) {
               label="Phone or WhatsApp number"
               type="tel"
               autoComplete="tel"
-              placeholder="So that we can reply"
+              placeholder="10 digits, so that we can reply"
+              onChange={(e) => form.set("phone", tenDigits(e.target.value))}
             />
             <Field form={form} name="email" label="Email (optional)" type="email" autoComplete="email" />
           </div>
@@ -522,7 +523,8 @@ export default function EnquiryForm({ kind, defaultRole }) {
         </p>
         <p className="note to">Goes to {BOX_EMAIL[box]}</p>
         <p className="note">
-          Send enquiry goes straight to our inbox. WhatsApp and Email open your own app first.
+          Send enquiry reaches our inbox through Google. WhatsApp and Email open your own app
+          first.
         </p>
       </div>
     </div>

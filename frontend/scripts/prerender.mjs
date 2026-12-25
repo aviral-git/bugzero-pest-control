@@ -18,6 +18,6 @@ async function write(route, file) {
 }
 
 for (const p of paths) await write(p, path.join(dist, p === "/" ? "index.html" : p));
-await write("/not-found", path.join(dist, "error", "404.html")); // Spring Boot shows this for unknown addresses
+await write("/not-found", path.join(dist, "404.html")); // the host shows this for unknown addresses
 await fs.rm(path.join(root, ".ssr"), { recursive: true });
 console.log(`Prerendered ${paths.length} pages and the 404 page`);

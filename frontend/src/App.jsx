@@ -8,13 +8,14 @@ import PestSprite from "./components/PestSprite.jsx";
 import { applyMeta } from "./lib/meta.js";
 import { SCROLL_KEY, scrollKey } from "./lib/scrollMemory.js";
 
-/* Links inside a page glide, as the CSS asks. A new page must start at its place at once. Must come before ScrollRestoration. */
+/* Links inside a page glide. A new page must start at its place at once, so gliding is on only after it has settled:
+   a glide still running when the page starts would add to the jump and end too far down. Must come before ScrollRestoration. */
 function JumpToNewPage({ pathname }) {
   useLayoutEffect(() => {
-    const { style } = document.documentElement;
-    style.scrollBehavior = "auto";
-    document.documentElement.getClientRects(); // Chrome only notices the change after a reflow
-    const id = setTimeout(() => (style.scrollBehavior = ""), 100);
+    const html = document.documentElement;
+    html.classList.remove("glide");
+    html.getClientRects(); // Chrome only notices the change after a reflow
+    const id = setTimeout(() => html.classList.add("glide"), 100);
     return () => clearTimeout(id);
   }, [pathname]);
   return null;

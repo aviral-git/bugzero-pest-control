@@ -1,10 +1,8 @@
 import { createContext, use, useEffect, useMemo, useRef, useState } from "react";
 import { Link, useLocation } from "react-router";
-import { SITE } from "../../config/site.js";
 import { fresh, reply } from "./brain.js";
 
-/* Ask BugZero. Answers come from knowledge.js, inside the browser. Nothing typed here is sent anywhere
-   unless the AI option is on (SITE.ai) and the visitor agrees to it in the chat. */
+/* Ask BugZero. Answers come from knowledge.js, inside the browser. Nothing typed here is sent anywhere. */
 const KEY = "bzchat";
 const FACE = {
   urgent: "care",
@@ -26,21 +24,6 @@ const HELLO = {
     { t: "Book a visit", go: "@book" },
   ],
   id: "hello",
-};
-const ASK_FIRST = {
-  m: [
-    "I do not have that one ready. Shall I ask our AI helper? It sends this question to an AI service outside our website. Please leave out names, numbers and health details.",
-  ],
-  c: [
-    { t: "Yes, ask it", go: "ai:yes" },
-    { t: "No, talk to a person", go: "human" },
-  ],
-  kind: "none",
-};
-const NO_AI = {
-  m: ["I am sorry, I could not reach it. Our team can help. [Send us a message](contact.html#write)."],
-  c: [{ t: "Talk to a person", go: "human" }],
-  kind: "none",
 };
 const phone = () => matchMedia("(max-width:700px)").matches;
 const pageLink = (h) => "/" + h.replace(/^index\.html/, "");
@@ -132,56 +115,12 @@ export function ChatProvider({ children }) {
     setTimeout(put, wait);
   }
 
-  async function askServer(question, otherwise) {
-    const history = entries.current
-      .filter((e) => !e.href)
-      .slice(-7, -1)
-      .map((e) => ({
-        role: e.me ? "user" : "assistant",
-        content: Array.isArray(e.t) ? e.t.join("\n") : e.t,
-      }));
-    show({ m: ["Let me look into that."], c: [], kind: "none" }, 0);
-    const id = turn.current;
-    let answer = otherwise;
-    try {
-      const r = await fetch("/api/chat", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ q: question, history, agreed: true }),
-      });
-      const j = await r.json();
-      if (j.ok && j.text) {
-        answer = {
-          m: [j.text],
-          c: [
-            { t: "Book a visit", go: "@book" },
-            { t: "Talk to a person", go: "human" },
-          ],
-          kind: "topic",
-        };
-      }
-    } catch {
-      /* the fallback answer is shown */
-    }
-    if (id === turn.current) show(answer, 0);
-  }
-
   function ask(text, go) {
     const question = String(text).trim();
     if (!question) return;
     push({ me: 1, t: question });
     const st = brain.current;
-    if (go === "ai:yes") {
-      st.aiok = true;
-      return askServer(st.aiq || "", NO_AI);
-    }
     const r = reply(question, st, go);
-    if (r.kind === "none" && !go && SITE.ai) {
-      if (st.aiok) return askServer(question, r);
-      st.aiq = question;
-      st.miss = 0;
-      return show(ASK_FIRST, 300);
-    }
     show(r, go ? 250 : 450);
   }
 

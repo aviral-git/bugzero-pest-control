@@ -1,17 +1,55 @@
-import { createHash } from "node:crypto";
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { fresh, reply } from "../components/chat/brain.js";
-import { BOX_EMAIL, consentNote, MESSAGE, ROUTE } from "./enquiry.js";
-import { sha256Head } from "./spamCheck.js";
+import { BOX_EMAIL, consentNote, mailText, MESSAGE, ROUTE, sendEnquiry, tenDigits } from "./enquiry.js";
 import { nearestTown } from "./towns.js";
 
-describe("spam check", () => {
-  it("agrees with a real SHA-256, whatever the length", () => {
-    for (let n = 0; n < 200; n++) {
-      const s = "1766650000.ab:".repeat(5).slice(0, n % 70) + n;
-      expect(sha256Head(s)).toBe(createHash("sha256").update(s).digest().readUInt32BE(0));
-    }
+describe("sending", () => {
+  const url = "https://script.google.com/macros/s/x/exec";
+  const fields = { kind: "book", box: "sales", subject: "Booking", message: "Hello", phone: "9800000000", email: "a@b.in", website: "", offers: true };
+  const answer = (json) => vi.stubGlobal("fetch", vi.fn(async () => ({ ok: true, status: 200, json: async () => json })));
+  afterEach(() => vi.unstubAllGlobals());
+
+  it("sends the enquiry with its consent record", async () => {
+    answer({ ok: true });
+    await sendEnquiry(fields, url);
+    const [to, { body }] = fetch.mock.calls[0];
+    expect(to).toBe(url);
+    expect(JSON.parse(body)).toMatchObject({ box: "sales", subject: "Booking", phone: "9800000000", offers: true });
+    expect(JSON.parse(body).message).toContain("CONSENT RECORD");
   });
+  it("sends nothing for robots, link spam or a missing address", async () => {
+    answer({ ok: true });
+    await sendEnquiry({ ...fields, website: "x" }, url);
+    await expect(sendEnquiry({ ...fields, message: "http://a http://b http://c" }, url)).rejects.toThrow("links");
+    await expect(sendEnquiry(fields, "")).rejects.toThrow("setup");
+    expect(fetch).not.toHaveBeenCalled();
+  });
+  it("never reports a refused enquiry as sent", async () => {
+    answer({ ok: false, why: "bad" });
+    await expect(sendEnquiry(fields, url)).rejects.toThrow("bad");
+    answer({ ok: false, why: "busy" });
+    await expect(sendEnquiry(fields, url)).rejects.toThrow("busy");
+  });
+  it("keeps the proof of consent, in Indian time", () => {
+    const text = mailText(fields, new Date("2026-12-25T20:00:00Z"));
+    expect(text).toContain("Words: I am 18 or older.");
+    expect(text).toMatch(/26 Dec 2026, 01:30:00 IST/);
+    expect(text).toContain("Offers and reminders: yes");
+  });
+});
+
+describe("phone box", () => {
+  const type = (keys) => [...keys].reduce((now, key) => tenDigits(now + key), "");
+  it("stops at 10 digits", () => expect(type("98000 00000123")).toBe("9800000000"));
+  it("takes off +91 and 0, typed or pasted", () => {
+    for (const s of ["+91 98000 00000", "+919800000000", "09800000000"]) {
+      expect(type(s)).toBe("9800000000");
+      expect(tenDigits(s)).toBe("9800000000");
+    }
+    expect(tenDigits("919800000000")).toBe("9800000000");
+  });
+  it("keeps a number that begins with 91", () => expect(type("9198000000")).toBe("9198000000"));
+  it("drops letters", () => expect(type("98a0-0")).toBe("9800"));
 });
 
 describe("booking message", () => {

@@ -2,7 +2,7 @@
 @font-face{font-family:Figtree;font-weight:300 900;src:url(/fonts/figtree.woff2);font-display:swap}
 :root{color-scheme:light;--ink:#143B68;--mute:#545454;--line:#DDE3E6;--grey:#EDF0F1;--denim:#3066A4;--tan:#F79E1B;--peach:#FDBC59;--soft:#FFF3E0}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:88px}
+html{scroll-padding-top:88px}html.glide{scroll-behavior:smooth}
 body{margin:0;background:#fff;color:var(--ink);font:400 16px/1.55 Figtree,Arial,sans-serif;overflow-x:clip}
 h1,h2,h3,p,ul,ol,dl,dd,fieldset{margin:0;padding:0;border:0}
 h1,h2,h3{font-weight:800;letter-spacing:-.02em;line-height:1.12;text-wrap:balance}
@@ -16,7 +16,7 @@ a{color:inherit}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border:0;border-radius:10px;background:var(--tan);color:var(--ink);font:700 16px/1.2 Figtree,Arial,sans-serif;text-decoration:none;white-space:nowrap;cursor:pointer}
 .btn:hover{background:var(--peach)}
 :focus-visible{outline:3px solid var(--denim);outline-offset:2px}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+@media (prefers-reduced-motion:reduce){html.glide{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
 
 
 header{position:sticky;top:0;z-index:6;background:#fff;border-bottom:1px solid var(--line)}
@@ -265,7 +265,7 @@ body:has(#cart.on) footer{padding-bottom:84px}
 .alt{display:grid;grid-template-columns:1fr 1fr;gap:10px}.hp{position:absolute;left:-9999px}.stat:empty{display:none}.msg .note.good{color:#1E6B41;font-weight:700}.msg .note.bad{color:#A3331F;font-weight:700}[aria-invalid=true]{border-color:#A3331F!important;outline:2px solid #A3331F}.btn:disabled{opacity:.6;cursor:default}
 #quick{position:fixed;right:20px;bottom:20px;z-index:20;display:flex;background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 0 0 1px var(--line),0 8px 24px rgba(20,59,104,.2)}#quick a{display:flex;align-items:center;gap:8px;min-height:50px;padding:0 16px;font-weight:700;font-size:15px;text-decoration:none;color:var(--ink)}#quick a+a{border-left:1px solid var(--line)}#quick a:hover{background:var(--grey)}#quick svg{width:21px;height:21px}#quick .q1{background:var(--tan)}
 body:has(#cart.on) #quick{display:none}@media(min-width:701px){.hasform #quick{display:none}}
-@media(max-width:700px){#quick,#quick.up{left:0;right:0;bottom:0;border-radius:0;display:grid;grid-template-columns:1fr 1fr;transform:none;visibility:visible;padding-bottom:env(safe-area-inset-bottom);background:#fff}#quick a{justify-content:center;padding:0 6px;min-height:56px;font-size:17px}#quick .wa{width:28px;height:28px}#quick .qe,header .w>.btn{display:none}footer{padding-bottom:64px}body:has(:is(input:not([type=checkbox]):not([type=radio]),textarea):focus) #quick{display:none}}
+@media(max-width:700px){#quick,#quick.up{left:0;right:0;bottom:0;border-radius:0;display:grid;grid-template-columns:1fr 1fr;transform:none;visibility:visible;padding-bottom:env(safe-area-inset-bottom);background:#fff}#quick a{justify-content:center;padding:0 6px;min-height:56px;font-size:17px}#quick .wa{width:28px;height:28px}#quick .qe,header .w>.btn{display:none}footer{padding-bottom:64px}/* hidden while someone types. It comes back half a second later, so that it cannot slide under a finger pressing Send */#quick{transition:visibility 0s .5s!important}body:has(:is(input:not([type=checkbox]):not([type=radio]),textarea):focus) #quick{visibility:hidden;transition:none!important}}
 @media(min-width:701px){#quick{transform:translateY(140%);visibility:hidden;transition:transform .2s,visibility .2s}#quick.up{transform:none;visibility:visible}}@media(prefers-reduced-motion:reduce){#quick{transition:none}}
 @media(max-width:480px){.slip table{font-size:13px}.slip th,.slip td{padding-right:8px}.panel0{padding:16px}}
 

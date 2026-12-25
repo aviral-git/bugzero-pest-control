@@ -146,7 +146,7 @@ function step(o,dt){
   o.g.setAttribute("transform",`translate(${o.x} ${o.y})`);if(o.tip)o.tip.setAttribute("transform",`translate(${Math.max(95,Math.min(805,o.x))} ${o.y})`);
 }
 let last=0,seen=true;
-function loop(t){if(stop.signal.aborted)return;if(on&&t0&&left){const q=Math.floor((performance.now()-t0)/1000)+" s";if($("clock").textContent!==q)$("clock").textContent=q}const dt=Math.min(.05,(t-last)/1000);last=t;if(seen&&!still.matches){bugs.forEach(o=>{if(!o.done&&!o.held&&o.g!==document.activeElement)step(o,dt)});workers.forEach(w=>crawl(w,dt))}requestAnimationFrame(loop)}
+function loop(t){if(stop.signal.aborted||!$("clock"))return;if(on&&t0&&left){const q=Math.floor((performance.now()-t0)/1000)+" s";if($("clock").textContent!==q)$("clock").textContent=q}const dt=Math.min(.05,(t-last)/1000);last=t;if(seen&&!still.matches){bugs.forEach(o=>{if(!o.done&&!o.held&&o.g!==document.activeElement)step(o,dt)});workers.forEach(w=>crawl(w,dt))}requestAnimationFrame(loop)}
 requestAnimationFrame(loop);
 const vis=new IntersectionObserver(([e])=>{seen=e.isIntersecting;document.body.classList.toggle("bzplay",seen&&on&&left>0)});vis.observe($("game"));
 
