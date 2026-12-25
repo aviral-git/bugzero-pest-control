@@ -13,7 +13,6 @@ export const SITE = {
   address: "",
   legalName: "",
   gst: "",
-  licence: "DOA-GOA/I.ACT-68/PCO/FORM III/25-26/00210",
   grievanceName: "Abhishek Rane",
 };
 

@@ -35,12 +35,12 @@ export default function Legal() {
                 </tr>
                 <tr>
                   <th>Legal name</th>
-                  <td>BugZero is a brand of Proaktive Pest Control.</td>
+                  <td>BugZero is a brand of BugZero 24/7 Pest Control | Goa.</td>
                 </tr>
                 <tr>
                   <th>Brand owner</th>
                   <td>
-                    The BugZero name, logo, mascot and website content belong to Proaktive Pest Control.
+                    The BugZero name, logo, mascot and website content belong to BugZero 24/7 Pest Control | Goa.
                   </td>
                 </tr>
                 <tr>
@@ -81,10 +81,6 @@ export default function Legal() {
           <section id="licence">
             <h2>Pest control licence</h2>
             <p>
-              {"Licence number, held by Proaktive Pest Control: "}
-              <SiteField name="licence" fallback="DOA-GOA/I.ACT-68/PCO/FORM III/25-26/00210" />
-            </p>
-            <p>
               Our work is governed by the Insecticides Act, 1968 and the rules made under it. In Goa, the
               licensing authority is the Directorate of Agriculture, Government of Goa.
             </p>
@@ -124,10 +120,6 @@ export default function Legal() {
             <p>
               Tell us your name, booking date, address and what went wrong. We acknowledge complaints within
               48 hours and aim to settle them within one month.
-            </p>
-            <p>
-              {"You can also call the National Consumer Helpline on "}
-              <a href="tel:1915">1915</a>.
             </p>
           </section>
           <section id="policies">

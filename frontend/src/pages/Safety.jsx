@@ -100,8 +100,7 @@ export default function Safety() {
               <li>That empty packs leave with the technician</li>
             </ul>
             <p className="m">
-              {"Our licence details are on the "}
-              <Link to="/legal.html#licence">legal page</Link>. Gas fumigation needs separate government
+              You can ask us to show you our licence. Gas fumigation needs separate government
               permission. None of the treatments on this website use gas. This is a summary, not legal advice.
             </p>
           </div>

@@ -369,6 +369,7 @@ export default function EnquiryForm({ kind, defaultRole }) {
   const { box, subject } = ROUTE[kind](values, picks);
   const phone = values.phone.trim(),
     email = values.email.trim();
+  const phoneReady = phone.replace(/\D/g, "").length === 10;
   const whole = `${message}${phone ? `\nPhone: ${phone}` : ""}${consentNote(kind, offers)}`;
 
   const fail = (text, field) => {
@@ -383,7 +384,7 @@ export default function EnquiryForm({ kind, defaultRole }) {
 
   async function send() {
     if (sending !== "idle") return;
-    if (phone.replace(/\D/g, "").length < 10)
+    if (!phoneReady)
       return fail("Add a phone number with 10 digits, so that we can reply.", "phone");
     if (email && !inputs.current.email.checkValidity())
       return fail("Check the email address, or leave it empty.", "email");
@@ -502,7 +503,12 @@ export default function EnquiryForm({ kind, defaultRole }) {
           </p>
         </div>
         <div className="sendrow">
-          <button className="btn enq" type="button" disabled={sending !== "idle"} onClick={send}>
+          <button
+            className="btn enq"
+            type="button"
+            disabled={!phoneReady || !agreed || sending !== "idle"}
+            onClick={send}
+          >
             {{ idle: "Send enquiry", sending: "Sending", sent: "Sent" }[sending]}
           </button>
           <div className="alt">
