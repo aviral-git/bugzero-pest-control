@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { fresh, reply } from "../components/chat/brain.js";
 import { BOX_EMAIL, consentNote, mailText, MESSAGE, ROUTE, sendEnquiry, tenDigits } from "./enquiry.js";
+import { whatsappChat } from "../config/site.js";
 import { nearestTown } from "./towns.js";
 
 describe("sending", () => {
@@ -36,6 +37,12 @@ describe("sending", () => {
     expect(text).toMatch(/26 Dec 2026, 01:30:00 IST/);
     expect(text).toContain("Offers and reminders: yes");
   });
+});
+
+it("opens WhatsApp with the message typed in", () => {
+  const url = new URL(whatsappChat("Hi & hello\nPest: ants"));
+  expect(url.origin + url.pathname).toMatch(/^https:\/\/wa\.me\/91\d{10}$/);
+  expect(url.searchParams.get("text")).toBe("Hi & hello\nPest: ants");
 });
 
 describe("phone box", () => {
