@@ -1,19 +1,21 @@
 /* ------------------------------------------------------------------
    BUGZERO SETTINGS. Fill these in, rebuild, and every page updates.
    Leave a line empty and the site says it is still to be added.
-   whatsapp: the 10-digit number of the WhatsApp Business account, without +91
+   phone, whatsapp: 10-digit numbers, without +91. The home page (telephone) and the chat (knowledge.js) also
+   have the phone number, so change it there too.
 ------------------------------------------------------------------- */
 export const SITE = {
-  phone: "",
+  phone: "9185275365",
   whatsapp: "9185275365",
   email: "info@pestcontrolgoa.in", // general questions and new customers
   emailSales: "sales@pestcontrolgoa.in", // business and commercial enquiries
   emailBilling: "billing@pestcontrolgoa.in", // bills, payments and refunds
   emailHr: "hr@pestcontrolgoa.in", // jobs
-  address: "",
+  address: "No. 932, Arrarim, Salmona, Saligao, Bardez, Goa 403511",
   legalName: "",
   gst: "",
   grievanceName: "Abhishek Rane",
+  grievancePhone: "", // 10 digits, for complaints and privacy; not the business number
 };
 
 /* The web address of the Google script that receives the forms, see README. It is made to be public.

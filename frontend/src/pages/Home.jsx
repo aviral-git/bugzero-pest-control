@@ -71,7 +71,15 @@ export const meta = {
         opens: "00:00",
         closes: "23:59",
       },
-      address: { "@type": "PostalAddress", addressRegion: "Goa", addressCountry: "IN" },
+      telephone: "+91 91852 75365",
+      address: {
+        "@type": "PostalAddress",
+        streetAddress: "No. 932, Arrarim, Salmona",
+        addressLocality: "Saligao, Bardez",
+        addressRegion: "Goa",
+        postalCode: "403511",
+        addressCountry: "IN",
+      },
       hasOfferCatalog: {
         "@type": "OfferCatalog",
         name: "Pest control services",

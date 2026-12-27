@@ -106,7 +106,7 @@ export default function Legal() {
                 <tr>
                   <th>Phone</th>
                   <td>
-                    <SiteField name="phone" fallback="To be added before launch" />
+                    <SiteField name="grievancePhone" fallback="To be added before launch" />
                   </td>
                 </tr>
                 <tr>

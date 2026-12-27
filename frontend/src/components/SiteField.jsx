@@ -12,10 +12,18 @@ export default function SiteField({ name, fallback }) {
       </span>
     );
   }
+  const number = `+91 ${value.slice(0, 5)} ${value.slice(5)}`;
+  if (name === "phone" || name === "grievancePhone") {
+    return (
+      <span data-f={name}>
+        <a href={`tel:+91${value}`}>{number}</a>
+      </span>
+    );
+  }
   if (name === "whatsapp") {
     return (
       <span data-f={name}>
-        <WhatsAppLink>{`+91 ${value.slice(0, 5)} ${value.slice(5)}`}</WhatsAppLink>
+        <WhatsAppLink>{number}</WhatsAppLink>
       </span>
     );
   }
