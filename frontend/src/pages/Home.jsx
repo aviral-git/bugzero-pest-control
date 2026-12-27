@@ -2,6 +2,7 @@ import { useState } from "react";
 import BugHunt from "../components/game/BugHunt.jsx";
 import { Link } from "react-router";
 import PestPicker from "../components/PestPicker.jsx";
+import WhatsAppLink from "../components/WhatsAppLink.jsx";
 
 export const meta = {
   title: "Pest control in Goa, 24/7, for home and business | BugZero",
@@ -540,9 +541,7 @@ export default function Home() {
             <Link to="/contact.html#write" className="btn dark">
               Send an enquiry
             </Link>
-            <Link to="/contact.html#write" className="btn white">
-              WhatsApp
-            </Link>
+            <WhatsAppLink className="btn white" />
             <Link to="/contact.html#write" className="btn white">
               Email
             </Link>

@@ -1,5 +1,6 @@
 import { Link } from "react-router";
 import SelfCheck from "../components/SelfCheck.jsx";
+import WhatsAppLink from "../components/WhatsAppLink.jsx";
 
 export const meta = {
   title: "Prepare for your pest control visit | BugZero Goa",
@@ -158,9 +159,7 @@ export default function Prepare() {
             <Link to="/contact.html#write" className="btn dark">
               Send an enquiry
             </Link>
-            <Link to="/contact.html#write" className="btn white">
-              WhatsApp
-            </Link>
+            <WhatsAppLink className="btn white" />
             <Link to="/contact.html#write" className="btn white">
               Email
             </Link>

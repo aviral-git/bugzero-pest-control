@@ -1,4 +1,5 @@
 import { Link } from "react-router";
+import WhatsAppLink from "../components/WhatsAppLink.jsx";
 
 export const meta = {
   title: "Safety, insecticides and our technicians | BugZero",
@@ -166,9 +167,7 @@ export default function Safety() {
             <Link to="/contact.html#write" className="btn dark">
               Send an enquiry
             </Link>
-            <Link to="/contact.html#write" className="btn white">
-              WhatsApp
-            </Link>
+            <WhatsAppLink className="btn white" />
             <Link to="/contact.html#write" className="btn white">
               Email
             </Link>

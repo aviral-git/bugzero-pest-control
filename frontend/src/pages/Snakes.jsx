@@ -1,4 +1,5 @@
 import { Link } from "react-router";
+import WhatsAppLink from "../components/WhatsAppLink.jsx";
 
 export const meta = {
   title: "Keeping snakes away from your home in Goa | BugZero",
@@ -192,9 +193,7 @@ export default function Snakes() {
             <Link to="/contact.html#write" className="btn dark">
               Send an enquiry
             </Link>
-            <Link to="/contact.html#write" className="btn white">
-              WhatsApp
-            </Link>
+            <WhatsAppLink className="btn white" />
             <Link to="/contact.html#write" className="btn white">
               Email
             </Link>

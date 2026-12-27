@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { Link, useSearchParams } from "react-router";
 import consent from "../config/consent.json";
 import { ALL_PESTS, CLUES } from "../config/pests.js";
-import { SITE, whatsappLink } from "../config/site.js";
+import { SITE } from "../config/site.js";
 import {
   BOX_EMAIL,
   consentNote,
@@ -412,15 +412,23 @@ export default function EnquiryForm({ kind, defaultRole }) {
       setSending("idle");
     }
   }
-  const whatsapp = () => {
+  /* the short link cannot carry the message, so it is copied for the visitor to paste */
+  async function whatsapp() {
     if (!checkConsent()) return;
-    if (SITE.whatsapp) location.href = whatsappLink(whole);
-    else
-      setStatus({
-        plain: true,
-        text: "Our WhatsApp number will be added soon. Please send an enquiry or an email for now.",
-      });
-  };
+    let copied = true;
+    try {
+      await navigator.clipboard.writeText(whole);
+    } catch {
+      copied = false;
+    }
+    setStatus({
+      plain: true,
+      text: copied
+        ? "Your message is copied. Paste it in the WhatsApp chat and press send."
+        : "WhatsApp is open. Tell us there what you need, or use Send enquiry.",
+    });
+    if (!window.open(SITE.whatsapp, "_blank")) location.href = SITE.whatsapp;
+  }
   const mail = (e) => {
     e.preventDefault();
     if (!checkConsent()) return;

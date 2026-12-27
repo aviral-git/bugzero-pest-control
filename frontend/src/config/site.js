@@ -1,11 +1,11 @@
 /* ------------------------------------------------------------------
    BUGZERO SETTINGS. Fill these in, rebuild, and every page updates.
    Leave a line empty and the site says it is still to be added.
-   whatsapp: country code and number, digits only, like "919800000000"
+   whatsapp: the short link of the WhatsApp Business account. Every WhatsApp button opens it.
 ------------------------------------------------------------------- */
 export const SITE = {
   phone: "",
-  whatsapp: "",
+  whatsapp: "https://wa.me/message/LU2COUUWEOFXB1",
   email: "info@pestcontrolgoa.in", // general questions and new customers
   emailSales: "sales@pestcontrolgoa.in", // business and commercial enquiries
   emailBilling: "billing@pestcontrolgoa.in", // bills, payments and refunds
@@ -20,7 +20,7 @@ export const SITE = {
    While it is empty the forms cannot send, and ask the visitor to press Email instead. */
 export const FORM_URL = "https://script.google.com/macros/s/AKfycbxf4Jy4giGLiAHbC10I1q1UZhLwAO13OPZ9K-K0IBKO-i9Ig_aMMPxxhMxumcZBxr0I/exec";
 
-export const ORIGIN = "https://pestcontrolgoa.in";
+/* Google Tag Manager, for Google Analytics. Leave it empty to switch it off. */
+export const GTM_ID = "GTM-K9QNNJLQ";
 
-export const whatsappLink = (text) =>
-  `https://wa.me/${SITE.whatsapp}${text ? `?text=${encodeURIComponent(text)}` : ""}`;
+export const ORIGIN = "https://pestcontrolgoa.in";

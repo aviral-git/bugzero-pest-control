@@ -1,4 +1,5 @@
 import { SITE } from "../config/site.js";
+import WhatsAppLink from "./WhatsAppLink.jsx";
 
 /* A company detail from config/site.js. Until it is filled in, the page shows the fallback words. */
 export default function SiteField({ name, fallback }) {
@@ -11,5 +12,12 @@ export default function SiteField({ name, fallback }) {
       </span>
     );
   }
-  return <span data-f={name}>{name === "whatsapp" ? `+${value}` : value}</span>;
+  if (name === "whatsapp") {
+    return (
+      <span data-f={name}>
+        <WhatsAppLink>Chat with us</WhatsAppLink>
+      </span>
+    );
+  }
+  return <span data-f={name}>{value}</span>;
 }

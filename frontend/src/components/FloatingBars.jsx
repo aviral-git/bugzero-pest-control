@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router";
 import { pestNames, useChoices } from "../lib/picksStore.js";
+import WhatsAppLink from "./WhatsAppLink.jsx";
 
 const WhatsAppIcon = () => (
   <svg className="wa" viewBox="0 0 24 24" aria-hidden="true">
@@ -46,11 +47,10 @@ export default function FloatingBars() {
         </Link>
       </div>
       <div id="quick" className={up ? "up" : undefined} role="region" aria-label="Book or contact BugZero">
-        {/* switched off on purpose: no address, so a click or the keyboard does nothing */}
-        <a className="qw" role="link" aria-disabled="true" style={{ pointerEvents: "none" }}>
+        <WhatsAppLink className="qw">
           <WhatsAppIcon />
           WhatsApp
-        </a>
+        </WhatsAppLink>
         <Link className="qe" to="/contact.html#write">
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <path

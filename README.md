@@ -26,7 +26,7 @@ Open http://localhost:5173. The pages update as you save.
 1. Create the four mailboxes: info, sales, billing and hr @pestcontrolgoa.in.
 2. Set up the enquiry form, see below.
 3. Keep the Google Sheet private, and turn on 2-Step Verification for its Google account.
-4. Fill in the rest of `site.js`: phone, WhatsApp, address, legal name and GSTIN.
+4. Fill in the rest of `site.js`: phone, address, legal name and GSTIN.
 5. After deploying, send a test from the booking, contact and job forms. Check the spam folders too.
 6. Add the site at search.google.com/search-console and submit https://pestcontrolgoa.in/sitemap.xml
 
@@ -50,6 +50,9 @@ After changing the script: **Deploy > Manage deployments > Edit > New version**.
   CONSENT RECORD: keep these. If someone asks you to delete their data, delete both the row and the email.
 - **Limits:** 60 enquiries an hour, set in the script. A normal Gmail account can send about 100 emails a day; after
   that, enquiries are still saved in the Sheet, with "no" under Emailed.
+- **Visits are counted with Google Analytics**, through the Tag Manager container in `GTM_ID` in `site.js`. It is off on
+  localhost. The privacy policy says it is not used for advertising, so `lib/analytics.js` refuses advertising use. Before
+  you add ads or other tags in Tag Manager, change that file, the privacy policy and the Content-Security-Policy.
 - **Consent words** are in one file, `frontend/src/config/consent.json`. If you change the words, change the version there too.
 - **Chat answers** are in `frontend/src/components/chat/knowledge.js`. The chat works without AI, at no cost.
 - **New page:** add a file in `frontend/src/pages`, list it in `pages/index.js`, and add it to `public/sitemap.xml`.
