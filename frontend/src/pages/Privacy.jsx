@@ -239,7 +239,7 @@ export default function Privacy() {
               <SiteField name="email" fallback="info@pestcontrolgoa.in" />
               <br />
               {"Phone: "}
-              <SiteField name="phone" fallback="To be added before launch" />
+              <SiteField name="grievancePhone" fallback="To be added before launch" />
               <br />
               {"Address: "}
               <SiteField name="address" fallback="To be announced" />
