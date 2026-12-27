@@ -15,7 +15,7 @@ export default function SiteField({ name, fallback }) {
   if (name === "whatsapp") {
     return (
       <span data-f={name}>
-        <WhatsAppLink>Chat with us</WhatsAppLink>
+        <WhatsAppLink>{`+91 ${value.slice(0, 5)} ${value.slice(5)}`}</WhatsAppLink>
       </span>
     );
   }
