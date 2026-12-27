@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { Link, useSearchParams } from "react-router";
 import consent from "../config/consent.json";
 import { ALL_PESTS, CLUES } from "../config/pests.js";
-import { SITE, whatsappLink } from "../config/site.js";
+import { SITE } from "../config/site.js";
 import {
   BOX_EMAIL,
   consentNote,
@@ -11,10 +11,10 @@ import {
   ROUTE,
   sendEnquiry,
   sendError,
+  tenDigits,
 } from "../lib/enquiry.js";
 import { takeEarlyInput } from "../lib/earlyInput.js";
-import { addPick, getChoices, setPlace, togglePick, useChoices } from "../lib/picksStore.js";
-import { prepareTicket } from "../lib/spamCheck.js";
+import { addPick, clearChoices, getChoices, setPlace, togglePick, useChoices } from "../lib/picksStore.js";
 import { locate } from "../lib/towns.js";
 import PestIcon from "./PestIcon.jsx";
 
@@ -140,6 +140,10 @@ function BookingFields({ form, clues, setClues }) {
       form.set("more", (now) => now || "I would like a quote for a yearly plan (AMC).");
     }
   }, [search]);
+
+  useEffect(() => {
+    if (form.sent) setTownNote("");
+  }, [form.sent]);
 
   const findTown = async () => {
     setLocating(true);
@@ -317,13 +321,14 @@ const CareerFields = ({ form, defaultRole }) => (
 /* The booking, contact and job forms. All three write one message and send it the same way. */
 export default function EnquiryForm({ kind, defaultRole }) {
   const { picks } = useChoices();
-  const [values, setValues] = useState(() => ({
+  const empty = () => ({
     ...START[kind],
     ...(defaultRole && { role: defaultRole }),
     phone: "",
     email: "",
     website: "", // hidden from people: only robots fill it in
-  }));
+  });
+  const [values, setValues] = useState(empty);
   const [clues, setClues] = useState([]);
   const [agreed, setAgreed] = useState(false); // never ticked for the visitor
   const [offers, setOffers] = useState(false);
@@ -336,10 +341,11 @@ export default function EnquiryForm({ kind, defaultRole }) {
     setValues((v) => ({ ...v, [name]: typeof value === "function" ? value(v[name]) : value }));
     setInvalid((now) => (now === name ? "" : now));
   };
-  const form = { values, set, invalid, inputs };
+  const form = { values, set, invalid, inputs, sent: sending === "sent" };
 
   useEffect(() => {
     const early = takeEarlyInput();
+    if (early.fields.phone) early.fields.phone = tenDigits(early.fields.phone);
     setValues((v) => ({ ...v, ...early.fields }));
     early.pests.forEach(addPick);
   }, []);
@@ -368,6 +374,7 @@ export default function EnquiryForm({ kind, defaultRole }) {
   const { box, subject } = ROUTE[kind](values, picks);
   const phone = values.phone.trim(),
     email = values.email.trim();
+  const phoneReady = phone.replace(/\D/g, "").length === 10;
   const whole = `${message}${phone ? `\nPhone: ${phone}` : ""}${consentNote(kind, offers)}`;
 
   const fail = (text, field) => {
@@ -382,8 +389,8 @@ export default function EnquiryForm({ kind, defaultRole }) {
 
   async function send() {
     if (sending !== "idle") return;
-    if (phone.replace(/\D/g, "").length < 10)
-      return fail("Add a phone number with at least 10 digits, so that we can reply.", "phone");
+    if (!phoneReady)
+      return fail("Add a phone number with 10 digits, so that we can reply.", "phone");
     if (email && !inputs.current.email.checkValidity())
       return fail("Check the email address, or leave it empty.", "email");
     if (kind === "contact" && !values.more.trim()) return fail("Write a short message first.", "more");
@@ -391,24 +398,37 @@ export default function EnquiryForm({ kind, defaultRole }) {
     setSending("sending");
     try {
       await sendEnquiry({ kind, box, subject, message, phone, email, website: values.website, offers });
-      setStatus({ good: true, text: `Enquiry sent. We will reply on ${phone}.` });
+      setStatus({ good: true, text: `Enquiry sent. We will reply on ${"*".repeat(6)}${phone.slice(-4)}.` });
       setSending("sent");
+      /* start again with an empty form */
+      setValues(empty());
+      setClues([]);
+      setInvalid("");
       setAgreed(false);
       setOffers(false);
+      if (kind === "book") clearChoices();
     } catch (e) {
       fail(sendError(e.message));
       setSending("idle");
     }
   }
-  const whatsapp = () => {
+  /* the short link cannot carry the message, so it is copied for the visitor to paste */
+  async function whatsapp() {
     if (!checkConsent()) return;
-    if (SITE.whatsapp) location.href = whatsappLink(whole);
-    else
-      setStatus({
-        plain: true,
-        text: "Our WhatsApp number will be added soon. Please send an enquiry or an email for now.",
-      });
-  };
+    let copied = true;
+    try {
+      await navigator.clipboard.writeText(whole);
+    } catch {
+      copied = false;
+    }
+    setStatus({
+      plain: true,
+      text: copied
+        ? "Your message is copied. Paste it in the WhatsApp chat and press send."
+        : "WhatsApp is open. Tell us there what you need, or use Send enquiry.",
+    });
+    if (!window.open(SITE.whatsapp, "_blank")) location.href = SITE.whatsapp;
+  }
   const mail = (e) => {
     e.preventDefault();
     if (!checkConsent()) return;
@@ -422,7 +442,6 @@ export default function EnquiryForm({ kind, defaultRole }) {
       <div>
         <form
           noValidate
-          onInput={() => prepareTicket().catch(() => {})}
           onSubmit={(e) => {
             e.preventDefault();
             send();
@@ -436,7 +455,8 @@ export default function EnquiryForm({ kind, defaultRole }) {
               label="Phone or WhatsApp number"
               type="tel"
               autoComplete="tel"
-              placeholder="So that we can reply"
+              placeholder="10 digits, so that we can reply"
+              onChange={(e) => form.set("phone", tenDigits(e.target.value))}
             />
             <Field form={form} name="email" label="Email (optional)" type="email" autoComplete="email" />
           </div>
@@ -501,7 +521,12 @@ export default function EnquiryForm({ kind, defaultRole }) {
           </p>
         </div>
         <div className="sendrow">
-          <button className="btn enq" type="button" disabled={sending !== "idle"} onClick={send}>
+          <button
+            className="btn enq"
+            type="button"
+            disabled={!phoneReady || !agreed || sending !== "idle"}
+            onClick={send}
+          >
             {{ idle: "Send enquiry", sending: "Sending", sent: "Sent" }[sending]}
           </button>
           <div className="alt">
@@ -522,7 +547,8 @@ export default function EnquiryForm({ kind, defaultRole }) {
         </p>
         <p className="note to">Goes to {BOX_EMAIL[box]}</p>
         <p className="note">
-          Send enquiry goes straight to our inbox. WhatsApp and Email open your own app first.
+          Send enquiry reaches our inbox through Google. WhatsApp and Email open your own app
+          first.
         </p>
       </div>
     </div>

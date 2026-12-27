@@ -1,4 +1,5 @@
 import { Link } from "react-router";
+import WhatsAppLink from "../components/WhatsAppLink.jsx";
 
 export const meta = {
   title: "Pest control in Mapusa and nearby villages, Goa | BugZero",
@@ -217,9 +218,7 @@ export default function PestControlMapusa() {
             <Link to="/contact.html#write" className="btn dark">
               Send an enquiry
             </Link>
-            <Link to="/contact.html#write" className="btn white">
-              WhatsApp
-            </Link>
+            <WhatsAppLink className="btn white" />
             <Link to="/contact.html#write" className="btn white">
               Email
             </Link>

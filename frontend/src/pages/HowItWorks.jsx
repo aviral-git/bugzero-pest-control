@@ -1,5 +1,6 @@
 import { Link } from "react-router";
 import TreatmentFilm from "../components/film/TreatmentFilm.jsx";
+import WhatsAppLink from "../components/WhatsAppLink.jsx";
 
 export const meta = {
   title: "How a BugZero visit works | Pest control in Goa",
@@ -199,9 +200,7 @@ export default function HowItWorks() {
             <Link to="/contact.html#write" className="btn dark">
               Send an enquiry
             </Link>
-            <Link to="/contact.html#write" className="btn white">
-              WhatsApp
-            </Link>
+            <WhatsAppLink className="btn white" />
             <Link to="/contact.html#write" className="btn white">
               Email
             </Link>

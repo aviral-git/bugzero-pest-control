@@ -1,4 +1,0 @@
-# Development: mails are shown in the log instead of being sent. Never use this profile on the live server.
-logging:
-  level:
-    in.pestcontrolgoa: debug

@@ -3,6 +3,7 @@ import { Link } from "react-router";
 import SelfCheck from "../components/SelfCheck.jsx";
 import SiteField from "../components/SiteField.jsx";
 import TreatmentFilm from "../components/film/TreatmentFilm.jsx";
+import WhatsAppLink from "../components/WhatsAppLink.jsx";
 
 export const meta = {
   title: "Pest control for Airbnb and homestays in Goa | BugZero",
@@ -229,9 +230,7 @@ export default function ShortStays() {
             <Link to="/contact.html#write" className="btn dark">
               Send an enquiry
             </Link>
-            <Link to="/contact.html#write" className="btn white">
-              WhatsApp
-            </Link>
+            <WhatsAppLink className="btn white" />
             <Link to="/contact.html#write" className="btn white">
               Email
             </Link>

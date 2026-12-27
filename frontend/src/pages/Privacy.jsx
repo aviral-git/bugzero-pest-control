@@ -13,7 +13,7 @@ export default function Privacy() {
       <div className="w dochead">
         <h1>Privacy policy</h1>
         <p>We ask for what we need to do the job, and no more. This policy says what that is.</p>
-        <p className="m">Last updated: 25 December 2026</p>
+        <p className="m">Last updated: 27 December 2026</p>
       </div>
       <div className="w doc">
         <nav className="toc" aria-label="On this page">
@@ -34,9 +34,9 @@ export default function Privacy() {
           <section id="site">
             <h2>This website</h2>
             <p>
-              When you press Send enquiry, your message goes through this website’s mail server to our inbox.
-              The website does not keep a copy. To stop spam, it keeps a coded form of your internet address.
-              It is not used after 10 minutes, and it is deleted when a later enquiry arrives.
+              When you press Send enquiry, Google services email your message to us and save it in a private
+              Google Sheet. We keep it as described under <Link to="#keep">How long we keep it</Link>. Google
+              may store it outside India, and may keep technical logs such as your internet address.
             </p>
             <p>
               If you tap Locate me on the booking form, your browser asks for your permission. The page then
@@ -49,9 +49,16 @@ export default function Privacy() {
               }
             </p>
             <p>
-              This website does not use advertising cookies or tracking. It stores your choices in the form
-              and your sound setting in your own browser. You can clear them in your browser settings. The
-              company that hosts this website may keep normal technical logs, such as your IP address.
+              This website uses Google Analytics to count visits and see which pages people use. It sets cookies
+              in your browser. Google receives the pages you open, what you click, your type of device and
+              browser, and your rough location, and may store this outside India. We do not send it what you type
+              in our forms, and we do not use it for advertising. You can block or clear these cookies in your
+              browser settings, and the website still works.
+            </p>
+            <p>
+              The website also stores your choices in the form and your sound setting in your own browser. You can
+              clear them in your browser settings. The company that hosts this website may keep normal technical
+              logs, such as your IP address.
             </p>
           </section>
           <section id="what">
@@ -97,12 +104,6 @@ export default function Privacy() {
               Ask BugZero is an automated assistant. It answers in your browser from a list of answers on this
               website. What you type is not sent to us. It stays in that browser tab and clears when you close
               the tab.
-            </p>
-            <p>
-              If we switch on the optional AI helper, the chat asks you first. Only if you say yes, your
-              question and the last few messages go through our server to Anthropic, the company that provides
-              the AI, to write a reply. We remove phone numbers and email addresses first, and we do not keep
-              the chat. Please do not type names or health details there.
             </p>
           </section>
           <section id="consent">
@@ -190,8 +191,8 @@ export default function Privacy() {
             <ul>
               <li>Our technicians and office team who handle your job.</li>
               <li>
-                Service providers we use for messages, payments, accounts and hosting. WhatsApp has its own
-                privacy policy.
+                Service providers we use for website forms, messages, payments, accounts and hosting. Google
+                handles our website forms and counts visits. WhatsApp has its own privacy policy.
               </li>
               <li>Government bodies, when the law requires it.</li>
             </ul>

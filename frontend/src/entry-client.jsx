@@ -1,10 +1,14 @@
 import { createRoot, hydrateRoot } from "react-dom/client";
 import { createBrowserRouter, matchRoutes } from "react-router";
 import { RouterProvider } from "react-router/dom";
+import { startAnalytics } from "./lib/analytics.js";
 import { saveEarlyInput } from "./lib/earlyInput.js";
 import { forgetScrollOnFreshVisit } from "./lib/scrollMemory.js";
 import { createRoutes } from "./routes.jsx";
 import "./styles/site.css";
+
+/* the home page has one address, also for links that end in index.html */
+if (location.pathname === "/index.html") history.replaceState(null, "", "/" + location.search + location.hash);
 
 const routes = createRoutes();
 
@@ -23,3 +27,5 @@ if (root.firstElementChild) {
   saveEarlyInput();
   hydrateRoot(root, app);
 } else createRoot(root).render(app);
+
+startAnalytics();

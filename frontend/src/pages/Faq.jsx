@@ -1,5 +1,6 @@
 import AskButton from "../components/chat/AskButton.jsx";
 import { Link } from "react-router";
+import WhatsAppLink from "../components/WhatsAppLink.jsx";
 
 export const meta = {
   title: "Questions about pest control in Goa | BugZero",
@@ -191,7 +192,7 @@ export const meta = {
           name: "Are you licensed?",
           acceptedAnswer: {
             "@type": "Answer",
-            text: "Pest control companies need a licence from the state. Our licence number is on the legal page. You can also ask any company for the things the rules require.",
+            text: "Pest control companies need a licence from the state. You can ask us to show you our licence. You can also ask any company for the things the rules require.",
           },
         },
         {
@@ -440,9 +441,7 @@ export default function Faq() {
         <details>
           <summary>Are you licensed?</summary>
           <p>
-            {"Pest control companies need a licence from the state. Our licence number is on the "}
-            <Link to="/legal.html#licence">legal page</Link>
-            {". You can also ask any company for the "}
+            {"Pest control companies need a licence from the state. You can ask us to show you our licence. You can also ask any company for the "}
             <Link to="/safety.html#rules">things the rules require</Link>.
           </p>
         </details>
@@ -490,9 +489,7 @@ export default function Faq() {
             <Link to="/contact.html#write" className="btn dark">
               Send an enquiry
             </Link>
-            <Link to="/contact.html#write" className="btn white">
-              WhatsApp
-            </Link>
+            <WhatsAppLink className="btn white" />
             <Link to="/contact.html#write" className="btn white">
               Email
             </Link>
