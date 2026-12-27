@@ -11,7 +11,7 @@ export const SITE = {
   emailSales: "sales@pestcontrolgoa.in", // business and commercial enquiries
   emailBilling: "billing@pestcontrolgoa.in", // bills, payments and refunds
   emailHr: "hr@pestcontrolgoa.in", // jobs
-  address: "No. 932, Arrarim, Salmona, Saligao, Bardez, Goa 403511",
+  address: "No. 932, Arrarim, Salmona, Saligao, Bardez, Goa - 403511",
   legalName: "",
   gst: "",
   grievanceName: "Abhishek Rane",
